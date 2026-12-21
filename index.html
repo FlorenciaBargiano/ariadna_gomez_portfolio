@@ -285,6 +285,15 @@
   var links = $$('nav[aria-label="Secciones"] a');
   var targets = links.map(function (a) { return $(a.getAttribute('href')); });
 
+  /* ---------- Marcar elementos por cómo se ven (no por cómo está escrito su estilo) ---------- */
+  var cs = function (el) { return window.getComputedStyle(el); };
+  $$('a').forEach(function (a) { if (cs(a).minHeight === '52px') a.classList.add('dx-btn'); });
+  $$('#proyectos article').forEach(function (a) { if (cs(a).overflowX === 'hidden') a.classList.add('dx-clip'); });
+  var railEl = $$('#proyectos div').filter(function (d) { return cs(d).overflowX === 'auto'; })[0] || null;
+  var barEl = $$('section[aria-label^="Atelier33"] div').filter(function (d) {
+    var s = cs(d); return s.width === '64px' && s.height === '3px';
+  })[0] || null;
+
   /* ---------- Elementos propios: progreso y volver arriba ---------- */
   var progress = document.createElement('div');
   progress.id = 'dx-progress';
@@ -409,7 +418,7 @@
     });
   }
 
-  var bar = $('section[aria-label^="Atelier33"] div[style*="width: 64px"]');
+  var bar = barEl;
   if (bar && !reduce && io) {
     bar.classList.add('dx-bar', 'dx-r');
     var barObs = new IntersectionObserver(function (entries) {
@@ -421,7 +430,7 @@
   }
 
   /* ---------- Carrusel de redes: arrastrar con el mouse ---------- */
-  var rail = $('#proyectos div[style*="overflow-x: auto"]');
+  var rail = railEl;
   var dragMoved = false;
   if (rail) {
     rail.classList.add('dx-rail');
@@ -498,7 +507,7 @@
       img.tabIndex = 0;
       img.setAttribute('role', 'button');
       img.setAttribute('aria-label', 'Ampliar imagen' + (img.alt ? ': ' + img.alt : ''));
-      if (!img.closest('[style*="overflow-x: auto"]') && !img.closest('article[style*="overflow: hidden"]')) {
+      if (!img.closest('.dx-rail') && !img.closest('.dx-clip')) {
         img.classList.add('dx-lift');
       }
       img.addEventListener('click', function () { if (!dragMoved) open(i); });
