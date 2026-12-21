@@ -1,3 +1,4 @@
+
 body{margin:0;background:#F3F2EE}
 a{color:#111111}a:hover{color:#444444}
 
@@ -201,3 +202,43 @@ body > div > header.dx-scrolled > a[href="#inicio"]{max-height:0;opacity:0;visib
 .dx-inline-93{display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #A8C5F0; color: #111111; text-decoration: none; font-weight: 600; border-radius: 999px; word-break: break-all}
 .dx-inline-94{display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border: 2px solid #F3F2EE; color: #F3F2EE; text-decoration: none; font-weight: 600; border-radius: 999px}
 .dx-inline-95{margin: 40px 0 0; padding-top: 24px; border-top: 1px solid rgba(243,242,238,0.25); font-size: 14px; color: #A8A8A8}
+
+/* =====================================================================
+   VERSIÓN 2 · mejoras estéticas (se apila sobre styles.css, sin tocarlo)
+   ===================================================================== */
+
+/* 1) Proyectos: etiqueta de contexto en "pastilla", rótulos escaneables y resultado destacado */
+#proyectos .dx-inline-43{align-self:flex-start;width:fit-content;padding:6px 12px;border-radius:999px;background:rgba(168,197,240,.38);color:#1E3A6E;font-size:12px;letter-spacing:.09em}
+#proyectos .dx-inline-40 strong{display:block;margin-bottom:2px;font-family:Archivo,system-ui,sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#1E3A6E}
+#proyectos .dx-result.dx-inline-25{padding:16px 20px 18px;border-left:4px solid #1E3A6E;border-radius:0 14px 14px 0;background:rgba(168,197,240,.30);color:#111111;font-weight:500}
+
+/* 2) Marcas: tipografía grande sobre una franja celeste suave (se despega de las secciones vecinas) */
+.dx-brands-wrap{background:#E7EEF9}
+.dx-brands-wrap .dx-inline-8{color:#1E3A6E}
+.dx-brands{display:flex;flex-wrap:wrap;gap:10px 44px;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:clamp(26px,3.6vw,46px);line-height:1.1;letter-spacing:-.02em;color:#1E3A6E}
+.dx-brands span{white-space:nowrap}
+
+/* 3) Atelier33: tratamiento propio con el bordó que ya usa la sección */
+section[aria-label^="Atelier33"]{border-top:6px solid #6B2433}
+section[aria-label^="Atelier33"] .dx-inline-73{padding-left:24px;border-left:4px solid #6B2433}
+
+/* 4) Qué hago: 5 tarjetas que cierran filas completas (3 + 2) en vez de dejar una suelta */
+.dx-services.dx-inline-28{grid-template-columns:repeat(6,1fr)}
+.dx-services.dx-inline-28 > div{grid-column:span 2}
+.dx-services.dx-inline-28 > div:nth-child(n+4){grid-column:span 3}
+@media (max-width:979px){
+.dx-services.dx-inline-28{grid-template-columns:repeat(2,1fr)}
+.dx-services.dx-inline-28 > div,.dx-services.dx-inline-28 > div:nth-child(n+4){grid-column:span 1}
+.dx-services.dx-inline-28 > div:last-child{grid-column:1 / -1}
+}
+@media (max-width:600px){
+.dx-services.dx-inline-28{grid-template-columns:1fr}
+.dx-services.dx-inline-28 > div:last-child{grid-column:auto}
+}
+
+/* 5) Quién soy: primer párrafo como entrada destacada y líneas de lectura más cómodas */
+#sobre-mi .dx-inline-24 p{max-width:66ch}
+#sobre-mi .dx-lead.dx-inline-25{max-width:none;font-size:clamp(22px,2.5vw,28px);line-height:1.35;font-weight:500;color:#F3F2EE}
+
+/* 6) Contacto: línea de invitación antes de los botones */
+.dx-contact-note{margin:0;max-width:560px;font-size:19px;color:#D9D8D3}
